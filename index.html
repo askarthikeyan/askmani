@@ -1,624 +1,388 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Karthikeyan A S | AI Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 
   <style>
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-      font-family:'Inter',sans-serif;
-    }
-
-    html{
-      scroll-behavior:smooth;
-    }
-
-    body{
-      background:
-      radial-gradient(circle at top left,#0f172a,#020617 55%);
-      color:white;
-      overflow-x:hidden;
-    }
-
-    /* NAVBAR */
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+    html{scroll-behavior:smooth;}
+    body{background:radial-gradient(circle at top left,#0f172a,#020617 55%);color:white;overflow-x:hidden;}
 
     nav{
-      position:fixed;
-      top:0;
-      width:100%;
-      padding:22px 8%;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      background:rgba(2,6,23,0.65);
-      backdrop-filter:blur(16px);
-      border-bottom:1px solid rgba(255,255,255,0.05);
-      z-index:1000;
+      position:fixed;top:0;width:100%;padding:22px 8%;display:flex;
+      justify-content:space-between;align-items:center;
+      background:rgba(2,6,23,0.65);backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(255,255,255,0.05);z-index:1000;
     }
+    nav h2{color:#38bdf8;letter-spacing:2px;font-size:1.3rem;}
+    nav div{display:flex;align-items:center;gap:26px;flex-wrap:wrap;justify-content:flex-end;}
+    nav a{text-decoration:none;color:#cbd5e1;transition:0.3s;font-size:0.92rem;}
+    nav a:hover{color:#38bdf8;}
 
-    nav h2{
-      color:#38bdf8;
-      letter-spacing:2px;
-      font-size:1.3rem;
-    }
+    section{padding:100px 8%;}
 
-    nav div{
-      display:flex;
-      align-items:center;
-      gap:30px;
-    }
-
-    nav a{
-      text-decoration:none;
-      color:#cbd5e1;
-      transition:0.3s;
-      font-size:0.95rem;
-    }
-
-    nav a:hover{
-      color:#38bdf8;
-    }
-
-    section{
-      padding:110px 8%;
-    }
-
-    /* HERO SECTION */
-
-    .hero{
-      min-height:100vh;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-    }
-
-    .hero-wrapper{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      gap:80px;
-      flex-wrap:wrap;
-      max-width:1300px;
-      width:100%;
-    }
-
-    .hero-left{
-      flex:1;
-      min-width:320px;
-    }
-
+    .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;}
+    .hero-wrapper{display:flex;align-items:center;justify-content:center;gap:80px;flex-wrap:wrap;max-width:1300px;width:100%;}
+    .hero-left{flex:1;min-width:320px;}
     .tag{
-      display:inline-block;
-      padding:12px 22px;
-      border-radius:999px;
-      border:1px solid rgba(56,189,248,0.25);
-      background:rgba(56,189,248,0.08);
-      color:#38bdf8;
-      margin-bottom:28px;
-      font-size:0.9rem;
+      display:inline-block;padding:12px 22px;border-radius:999px;
+      border:1px solid rgba(56,189,248,0.25);background:rgba(56,189,248,0.08);
+      color:#38bdf8;margin-bottom:28px;font-size:0.9rem;
     }
+    .hero h1{font-size:4.4rem;line-height:1.08;margin-bottom:28px;font-weight:800;}
+    .highlight{color:#38bdf8;}
+    .hero p{color:#cbd5e1;line-height:1.9;font-size:1.06rem;max-width:680px;}
+    .buttons{display:flex;gap:18px;margin-top:40px;flex-wrap:wrap;}
+    .btn{padding:15px 30px;border-radius:999px;text-decoration:none;font-weight:600;transition:0.3s ease;}
+    .primary{background:#38bdf8;color:#020617;}
+    .secondary{border:1px solid rgba(56,189,248,0.4);color:#38bdf8;}
+    .btn:hover{transform:translateY(-4px);}
 
-    .hero h1{
-      font-size:4.6rem;
-      line-height:1.08;
-      margin-bottom:28px;
-      font-weight:800;
-    }
-
-    .highlight{
-      color:#38bdf8;
-    }
-
-    .hero p{
-      color:#cbd5e1;
-      line-height:1.9;
-      font-size:1.08rem;
-      max-width:680px;
-    }
-
-    .buttons{
-      display:flex;
-      gap:18px;
-      margin-top:40px;
-      flex-wrap:wrap;
-    }
-
-    .btn{
-      padding:15px 30px;
-      border-radius:999px;
-      text-decoration:none;
-      font-weight:600;
-      transition:0.3s ease;
-    }
-
-    .primary{
-      background:#38bdf8;
-      color:#020617;
-    }
-
-    .secondary{
-      border:1px solid rgba(56,189,248,0.4);
-      color:#38bdf8;
-    }
-
-    .btn:hover{
-      transform:translateY(-4px);
-    }
-
-    /* PROFILE IMAGE */
-
-    .hero-right{
-      display:flex;
-      justify-content:center;
-      align-items:center;
-    }
-
+    .hero-right{display:flex;justify-content:center;align-items:center;}
     .avatar-frame{
-      position:relative;
-      padding:8px;
-      border-radius:50%;
+      position:relative;padding:8px;border-radius:50%;
       background:linear-gradient(135deg,#38bdf8,#2563eb,#1e40af);
-      box-shadow:
-      0 0 30px rgba(56,189,248,0.35),
-      0 0 80px rgba(37,99,235,0.15);
+      box-shadow:0 0 30px rgba(56,189,248,0.35),0 0 80px rgba(37,99,235,0.15);
+    }
+    .avatar-init{
+      width:330px;height:330px;border-radius:50%;border:5px solid #020617;
+      background:radial-gradient(circle at 30% 30%,#0f172a,#020617);
+      display:flex;align-items:center;justify-content:center;
+      font-size:6rem;font-weight:800;letter-spacing:4px;color:#38bdf8;
     }
 
-    .avatar-frame img{
-      width:330px;
-      height:330px;
-      border-radius:50%;
-      object-fit:cover;
-      border:5px solid #020617;
-      display:block;
-    }
+    .section-title{font-size:2.7rem;margin-bottom:16px;}
+    .section-sub{color:#94a3b8;line-height:1.8;max-width:820px;}
 
-    /* SECTION TITLES */
-
-    .section-title{
-      font-size:2.7rem;
-      margin-bottom:16px;
-    }
-
-    .section-sub{
-      color:#94a3b8;
-      line-height:1.8;
-      max-width:760px;
-    }
-
-    /* GRID */
-
-    .grid{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-      gap:28px;
-      margin-top:45px;
-    }
-
-    /* CARD */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-top:45px;}
+    .grid-2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr));}
 
     .card{
-      background:rgba(255,255,255,0.04);
-      border:1px solid rgba(255,255,255,0.06);
-      padding:30px;
-      border-radius:26px;
-      backdrop-filter:blur(10px);
-      transition:0.35s ease;
+      background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);
+      padding:30px;border-radius:26px;backdrop-filter:blur(10px);transition:0.35s ease;height:100%;
     }
+    .card:hover{transform:translateY(-10px);border-color:rgba(56,189,248,0.35);box-shadow:0 20px 40px rgba(56,189,248,0.08);}
+    .card h3{color:#38bdf8;margin-bottom:10px;font-size:1.22rem;}
+    .card .meta{color:#64748b;font-size:0.85rem;margin-bottom:14px;}
+    .card p{color:#cbd5e1;line-height:1.7;}
 
-    .card:hover{
-      transform:translateY(-10px);
-      border-color:rgba(56,189,248,0.35);
-      box-shadow:0 20px 40px rgba(56,189,248,0.08);
-    }
-
-    .card h3{
-      color:#38bdf8;
-      margin-bottom:15px;
-      font-size:1.25rem;
-    }
-
-    .card p{
-      color:#cbd5e1;
-      line-height:1.7;
-    }
-
-    /* PROJECT CARDS */
-
-    .project-link{
-      text-decoration:none;
-      color:white;
-    }
-
-    .project-tags{
-      margin-top:18px;
-    }
-
+    .project-link{text-decoration:none;color:white;}
+    .project-tags{margin-top:18px;}
     .project-tags span{
-      display:inline-block;
-      padding:8px 14px;
-      margin:5px;
-      border-radius:999px;
-      background:rgba(56,189,248,0.08);
-      border:1px solid rgba(56,189,248,0.15);
-      color:#cbd5e1;
-      font-size:0.82rem;
+      display:inline-block;padding:8px 14px;margin:5px 5px 0 0;border-radius:999px;
+      background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.15);
+      color:#cbd5e1;font-size:0.82rem;
     }
+    .project-arrow{margin-top:24px;color:#38bdf8;font-weight:600;transition:0.3s;}
+    .project-link:hover .project-arrow{transform:translateX(8px);}
 
-    .project-arrow{
-      margin-top:24px;
-      color:#38bdf8;
-      font-weight:600;
-      transition:0.3s;
+    /* publications */
+    .pub{
+      display:flex;gap:18px;align-items:flex-start;
+      background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);
+      padding:22px 26px;border-radius:18px;margin-top:16px;transition:.3s;
     }
-
-    .project-link:hover .project-arrow{
-      transform:translateX(8px);
+    .pub:hover{border-color:rgba(56,189,248,0.3);}
+    .pub .badge{
+      flex-shrink:0;font-size:0.75rem;font-weight:700;color:#38bdf8;
+      background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.25);
+      padding:6px 12px;border-radius:10px;min-width:54px;text-align:center;
     }
+    .pub .badge.patent{color:#86efac;background:rgba(34,197,94,0.1);border-color:rgba(34,197,94,0.3);}
+    .pub p{color:#e2e8f0;line-height:1.6;}
+    .pub p span{color:#94a3b8;}
+    .pub-link{text-decoration:none;color:inherit;display:block;}
+    .pub-link .pub{cursor:pointer;}
+    .pub-link:hover .pub{border-color:rgba(56,189,248,0.45);background:rgba(56,189,248,0.05);}
+    .ext{display:inline-block;margin-top:8px;color:#38bdf8;font-size:0.82rem;font-weight:600;}
 
-    /* SKILLS */
-
-    .skills{
-      margin-top:40px;
+    .other-list{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;}
+    .other-list .oi{
+      background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);
+      padding:16px 20px;border-radius:14px;color:#cbd5e1;font-size:0.92rem;line-height:1.5;
     }
+    .other-list .oi b{color:#e2e8f0;}
 
+    .skillgroup{margin-top:34px;}
+    .skillgroup h4{color:#94a3b8;font-size:0.9rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;}
     .skills span{
-      display:inline-block;
-      margin:8px;
-      padding:11px 18px;
-      border-radius:999px;
-      background:rgba(56,189,248,0.08);
-      border:1px solid rgba(56,189,248,0.2);
-      color:#cbd5e1;
+      display:inline-block;margin:0 8px 10px 0;padding:11px 18px;border-radius:999px;
+      background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.2);color:#cbd5e1;font-size:0.9rem;
     }
 
-    /* CONTACT */
+    .contact-box{margin-top:35px;padding:35px;border-radius:24px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.05);}
+    .contact-box p{margin-bottom:12px;color:#cbd5e1;}
 
-    .contact-box{
-      margin-top:35px;
-      padding:35px;
-      border-radius:24px;
-      background:rgba(255,255,255,0.04);
-      border:1px solid rgba(255,255,255,0.05);
-    }
-
-    .contact-box p{
-      margin-bottom:12px;
-      color:#cbd5e1;
-    }
-
-    footer{
-      padding:40px 8%;
-      text-align:center;
-      color:#64748b;
-      border-top:1px solid rgba(255,255,255,0.06);
-      margin-top:50px;
-    }
-
-    /* MOBILE */
+    footer{padding:40px 8%;text-align:center;color:#64748b;border-top:1px solid rgba(255,255,255,0.06);margin-top:50px;}
 
     @media(max-width:768px){
-
-      .hero h1{
-        font-size:3rem;
-      }
-
-      nav{
-        padding:18px 6%;
-      }
-
-      nav div{
-        display:none;
-      }
-
-      .hero-wrapper{
-        gap:50px;
-      }
-
-      .avatar-frame img{
-        width:260px;
-        height:260px;
-      }
-
-      .section-title{
-        font-size:2rem;
-      }
-
+      .hero h1{font-size:2.9rem;}
+      nav{padding:18px 6%;}
+      nav div{display:none;}
+      .hero-wrapper{gap:50px;}
+      .avatar-init{width:260px;height:260px;font-size:4.6rem;}
+      .section-title{font-size:2rem;}
+      section{padding:80px 6%;}
     }
-
   </style>
 </head>
 
 <body>
 
-  <!-- NAVBAR -->
-
   <nav>
     <h2>Karthikeyan</h2>
-
     <div>
       <a href="#about">About</a>
+      <a href="#education">Education</a>
       <a href="#experience">Experience</a>
+      <a href="#publications">Research</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
+      <a href="certificates.html">Certificates</a>
     </div>
   </nav>
 
   <!-- HERO -->
-
   <section class="hero">
-
     <div class="hero-wrapper">
-
-      <!-- LEFT -->
-
       <div class="hero-left">
-
         <div class="tag">
-          PhD Research Scholar • Computer Vision • Sports Analytics • Embedded AI
+          PhD Research Scholar • Computer Vision • Multi-View &amp; Temporal Modelling • Edge AI
         </div>
-
         <h1>
-          Building <span class="highlight">intelligent AI systems</span><br>
-          for sports, healthcare, and embedded vision.
+          Building <span class="highlight">intelligent vision systems</span><br>
+          for human motion and sports analytics.
         </h1>
-
         <p>
-          I’m <strong>Karthikeyan A S</strong>, a PhD Research Scholar at IIT Madras specializing in Computer Vision, Biomechanics, and Embedded Systems. My work focuses on AI-driven sports analytics, multi-camera tracking, wearable sensing platforms, and real-time edge AI solutions.
+          I&rsquo;m <strong>Karthikeyan A S</strong>, a PhD Research Scholar at IIT Madras working on vision-based
+          understanding of human motion from multi-view and temporal data: multi-target tracking with identity
+          preservation under occlusion, fusion of synchronized top and side views, and fine-grained temporal action
+          recognition, applied to combat sports. A VLSI and embedded background lets me take models from research to
+          real-time deployment on edge hardware such as NVIDIA Jetson.
         </p>
-
         <div class="buttons">
           <a href="#projects" class="btn primary">Explore Projects</a>
           <a href="#contact" class="btn secondary">Contact Me</a>
         </div>
-
       </div>
-
-      <!-- RIGHT -->
-
       <div class="hero-right">
-
         <div class="avatar-frame">
-
-          <img src="profile.jpg" alt="Karthikeyan A S">
-
+          <div class="avatar-init">KAS</div>
         </div>
-
       </div>
-
     </div>
-
   </section>
 
   <!-- ABOUT -->
-
   <section id="about">
-
     <h2 class="section-title">About Me</h2>
-
     <p class="section-sub">
-      I work at the intersection of computer vision, biomechanics, embedded systems, and intelligent sensing. My research bridges AI theory and deployable engineering systems through sports analytics, wearable healthcare devices, and edge AI platforms.
+      I build computer vision systems that make sense of how people move. Most of my research is in multi-target
+      tracking, multi-view fusion, and temporal action recognition, with combat sports as the testbed where I push them
+      against real problems like occlusion, identity swaps, and fine-grained motion. What sets my work apart is the
+      hardware side: a background in VLSI, PCB design, and embedded systems lets me carry a model all the way from a
+      research idea to real-time inference running on edge devices like the NVIDIA Jetson, rather than leaving it in a
+      notebook. Alongside the vision work I have also built multispectral remote-sensing pipelines.
+      So far the research has produced one journal paper, one conference paper, and two granted patents.
     </p>
+  </section>
 
+  <!-- EDUCATION -->
+  <section id="education">
+    <h2 class="section-title">Education</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Ph.D. — Applied Mechanics &amp; Biomedical Engineering</h3>
+        <div class="meta">IIT Madras &nbsp;•&nbsp; 2022 – Present &nbsp;•&nbsp; CGPA 8.00</div>
+        <p>Vision-based understanding of human motion: multi-view tracking, temporal modelling, and combat sports analytics.</p>
+      </div>
+      <div class="card">
+        <h3>M.E. — VLSI Design</h3>
+        <div class="meta">College of Engineering Guindy, Anna University &nbsp;•&nbsp; 2020 &nbsp;•&nbsp; CGPA 7.64</div>
+        <p>Digital design, FPGA, and VLSI systems foundation underpinning edge-AI deployment work.</p>
+      </div>
+      <div class="card">
+        <h3>B.E. — Electronics &amp; Communication Engineering</h3>
+        <div class="meta">PSG College of Technology, Coimbatore &nbsp;•&nbsp; Anna University &nbsp;•&nbsp; 2018 &nbsp;•&nbsp; CGPA 6.42</div>
+        <p>Core electronics, embedded systems, and communication engineering.</p>
+      </div>
+      <div class="card">
+        <h3>DECE — Diploma in Electronics &amp; Communication Engineering</h3>
+        <div class="meta">Muthayammal Polytechnic College, Namakkal &nbsp;•&nbsp; DOTE &nbsp;•&nbsp; 2015 &nbsp;•&nbsp; 94.5%</div>
+        <p>Foundation in electronics and communication engineering.</p>
+      </div>
+    </div>
   </section>
 
   <!-- EXPERIENCE -->
-
   <section id="experience">
-
     <h2 class="section-title">Experience</h2>
-
     <div class="grid">
-
       <div class="card">
-        <h3>IIT Madras — PhD Research Scholar</h3>
-        <p>
-          Research in biomechanics, intelligent sensing, athlete tracking, pose estimation, and combat sports analytics.
-        </p>
+        <h3>PhD Research Scholar — IIT Madras</h3>
+        <div class="meta">Jul 2022 – Present</div>
+        <p>Smart Boxing Analytics: dual-camera (top + side) multi-athlete tracking with identity consistency under occlusion, temporal bout segmentation, fine-grained punch classification, tactical inference, and real-time Jetson Orin NX deployment.</p>
       </div>
-
-      <div class="card">
-        <h3>NPTEL — Teaching Assistant</h3>
-        <p>
-          Assisted in Statistics for Biomedical Engineers including mentoring, evaluation, and academic support.
-        </p>
-      </div>
-
       <div class="card">
         <h3>Project Associate — IIT Madras</h3>
-        <p>
-          Embedded Wi-Fi systems, IoT firmware, PCB design, and hardware prototyping.
-        </p>
+        <div class="meta">Apr 2021 – Jul 2022</div>
+        <p>Wi-Fi enabled embedded sensing platforms (DOT MCU, ESP/Arduino IoT): PCB design, firmware, and 3D-printed research prototypes, including the Padhugai smart insole for gait analysis.</p>
       </div>
-
       <div class="card">
-        <h3>R&D Engineer</h3>
-        <p>
-          Circuit design, embedded systems, PCB reverse engineering, and power electronics experimentation.
-        </p>
+        <h3>Teaching Assistant — NPTEL, IIT Madras</h3>
+        <div class="meta">Jul 2025 – Oct 2025</div>
+        <p>Statistics for Biomedical Engineers: mentoring, evaluation, and academic support.</p>
       </div>
-
+      <div class="card">
+        <h3>Research &amp; Development Engineer — Presevi Industries Pvt. Ltd.</h3>
+        <div class="meta">Feb 2021 – Apr 2021 • Chennai</div>
+        <p>Part of the Research &amp; Technology Development team driving defined improvement projects, responsible for the overall circuit and PCB design. Designed and performed experimental studies supporting moderate-to-high complexity R&amp;D projects.</p>
+      </div>
+      <div class="card">
+        <h3>Embedded Hardware &amp; PCB Designer Intern — UPE, Anna University</h3>
+        <div class="meta">Jan 2020 – Mar 2020</div>
+        <p>Circuit and PCB design for a semi-automated antibiogram device; prototyped single- and double-layer PCBs using different methods, and tested the working of the PCB and electronics system within the device.</p>
+      </div>
     </div>
+  </section>
 
+  <!-- PUBLICATIONS & PATENTS -->
+  <section id="publications">
+    <h2 class="section-title">Publications &amp; Patents</h2>
+    <p class="section-sub">1 journal, 1 conference paper, 1 preprint, and 2 granted patents in vision-based sports analytics.</p>
+
+    <div style="margin-top:40px;">
+      <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=tVMb0SkAAAAJ&citation_for_view=tVMb0SkAAAAJ:9yKSN-GCB0IC" target="_blank" rel="noopener" class="pub-link">
+        <div class="pub">
+          <div class="badge">J1</div>
+          <p><b>HistoTrack++: Vision-Based System for Temporal Bout Segmentation and Multi-Target Tracking.</b> <span>Journal of Signal Processing Systems (Springer), 2026.</span><br><span class="ext">View on Google Scholar ↗</span></p>
+        </div>
+      </a>
+      <a href="https://scholar.google.com/citations?user=tVMb0SkAAAAJ&hl=en" target="_blank" rel="noopener" class="pub-link">
+        <div class="pub">
+          <div class="badge">C1</div>
+          <p><b>AI-Based Longitudinal Performance Monitoring of Multiple Boxers.</b> <span>5th Int. Conf. on Computer Vision and Computational Intelligence (CVCI), 2024.</span><br><span class="ext">View on Google Scholar ↗</span></p>
+        </div>
+      </a>
+      <a href="https://scholar.google.com/citations?user=tVMb0SkAAAAJ&hl=en" target="_blank" rel="noopener" class="pub-link">
+        <div class="pub">
+          <div class="badge">P1</div>
+          <p><b>Towards AI-Enabled Automated Tracking of Multiple Boxers.</b> <span>arXiv, 2023.</span><br><span class="ext">View on Google Scholar ↗</span></p>
+        </div>
+      </a>
+      <div class="pub">
+        <div class="badge patent">PT1</div>
+        <p><b>A System and Method for Analyzing Performance of Players in Sports Sessions.</b> <span>Granted patent.</span></p>
+      </div>
+      <div class="pub">
+        <div class="badge patent">PT2</div>
+        <p><b>Padhugai Smart Insole System</b> (gait and posture analysis). <span>Granted patent.</span></p>
+      </div>
+    </div>
   </section>
 
   <!-- PROJECTS -->
-
   <section id="projects">
-
     <h2 class="section-title">Featured Projects</h2>
-
-    <p class="section-sub">
-      Research-driven AI systems spanning sports analytics, embedded intelligence,
-      wearable sensing, and real-time computer vision.
-    </p>
+    <p class="section-sub">Research-driven systems spanning sports analytics, wearable sensing, and real-time computer vision.</p>
 
     <div class="grid">
 
-      <a href="assets/project/SB.html" class="project-link">
+      <a href="assets/project/sb.html" class="project-link">
         <div class="card">
-
           <h3>🥊 Smart Boxing Analytics System</h3>
-
-          <p>
-            AI-powered multi-camera boxing analytics platform with pose estimation,
-            punch classification, tactical inference, and real-time tracking.
-          </p>
-
+          <div class="meta">Publications J1, C1, P1 • Granted patent PT1</div>
+          <p>AI-driven multi-camera boxing analytics integrating top-view and side-view streams for automated bout segmentation, multi-target tracking, and boxer identification.</p>
+          <p style="margin-top:14px;"><strong style="color:#e2e8f0;">Multi-view athlete tracking</strong> — the core of the pipeline: an occlusion-resilient top-view + side-view framework preserving athlete identity using YOLO, pose estimation, DeepSORT, and segmentation + HSV appearance cues.</p>
           <div class="project-tags">
-            <span>YOLOv8</span>
-            <span>DeepSORT</span>
-            <span>Pose Estimation</span>
+            <span>YOLOv8-Pose</span><span>DeepSORT</span><span>Multi-View Fusion</span><span>MOT</span><span>OpenCV</span>
           </div>
-
-          <div class="project-arrow">
-            View Project →
-          </div>
-
+          <div class="project-arrow">View Project →</div>
         </div>
       </a>
 
-      <a href="project/multi-view-tracking.html" class="project-link">
-        <div class="card">
-
-          <h3>🎥 Multi-View Athlete Tracking</h3>
-
-          <p>
-            Occlusion-resilient top-view + side-view identity preservation system.
-          </p>
-
-          <div class="project-tags">
-            <span>Tracking</span>
-            <span>Computer Vision</span>
-            <span>OpenCV</span>
-          </div>
-
-          <div class="project-arrow">
-            View Project →
-          </div>
-
+      <div class="card">
+        <h3>👟 Padhugai Smart Insole System</h3>
+        <div class="meta">Granted patent PT2</div>
+        <p>Sensor-integrated smart insole platform for gait and posture analysis and biomechanical parameter extraction.</p>
+        <div class="project-tags">
+          <span>Wearables</span><span>IoT</span><span>Biomechanics</span>
         </div>
-      </a>
-
-      <a href="project/smart-insole.html" class="project-link">
-        <div class="card">
-
-          <h3>👟 Smart Insole Analytics</h3>
-
-          <p>
-            Wearable gait intelligence system for posture monitoring and sports biomechanics.
-          </p>
-
-          <div class="project-tags">
-            <span>Wearables</span>
-            <span>IoT</span>
-            <span>Biomechanics</span>
-          </div>
-
-          <div class="project-arrow">
-            View Project →
-          </div>
-
-        </div>
-      </a>
-
-      <a href="project/wearable-patch.html" class="project-link">
-        <div class="card">
-
-          <h3>❤️ Wearable Biomedical Patch</h3>
-
-          <p>
-            Embedded healthcare monitoring platform integrating ECG, SpO₂, and BLE connectivity.
-          </p>
-
-          <div class="project-tags">
-            <span>Biomedical</span>
-            <span>Embedded AI</span>
-            <span>nRF52840</span>
-          </div>
-
-          <div class="project-arrow">
-            View Project →
-          </div>
-
-        </div>
-      </a>
+      </div>
 
     </div>
 
+    <h3 style="margin-top:60px;color:#e2e8f0;font-size:1.3rem;">Other Engineering Projects</h3>
+    <div class="other-list">
+      <div class="oi"><b>Bank Locker Security System</b> — Microcontroller-based high-security bank locker system with alerts via SMS, alarm, and LCD display.</div>
+      <div class="oi"><b>Footstep Power Generation</b> — Generates power from footsteps using a vibration sensor and PIC microcontroller (MPLAB platform).</div>
+      <div class="oi"><b>Automobile Safety &amp; Security</b> — Accident prevention on roads using proximity and fingerprint sensors with a PIC microcontroller (MPLAB).</div>
+      <div class="oi"><b>IoT-Based Gas Leakage Detection</b> — Monitors gas levels and detects leakage, with alerts delivered to mobile and computer.</div>
+      <div class="oi"><b>Automatic 96-Well Plate Sample &amp; Antibiotic Filling</b> — Automated sample filling for an antibiogramoscope, reducing test time and manpower and eliminating infection risk to the operator.</div>
+    </div>
   </section>
 
   <!-- SKILLS -->
-
   <section id="skills">
+    <h2 class="section-title">Technical Skills</h2>
 
-    <h2 class="section-title">Technical Expertise</h2>
-
-    <div class="skills">
-
-      <span>Python</span>
-      <span>Computer Vision</span>
-      <span>YOLOv8</span>
-      <span>DeepSORT</span>
-      <span>Pose Estimation</span>
-      <span>Embedded Systems</span>
-      <span>OpenCV</span>
-      <span>PCB Design</span>
-      <span>IoT</span>
-      <span>Edge AI</span>
-      <span>NVIDIA Jetson</span>
-      <span>MATLAB</span>
-      <span>Biomechanics</span>
-      <span>Sports Analytics</span>
-
+    <div class="skillgroup">
+      <h4>Vision &amp; ML</h4>
+      <div class="skills">
+        <span>YOLO Detection</span><span>Pose Estimation</span><span>MOT (DeepSORT, BoT-SORT)</span>
+        <span>Semantic Segmentation</span><span>Multi-View Fusion</span><span>Random Forest</span><span>DBSCAN</span>
+      </div>
     </div>
 
+    <div class="skillgroup">
+      <h4>Programming</h4>
+      <div class="skills">
+        <span>Python</span><span>C</span><span>Embedded C</span><span>Verilog</span><span>VHDL</span><span>MATLAB</span>
+      </div>
+    </div>
+
+    <div class="skillgroup">
+      <h4>Systems &amp; Hardware</h4>
+      <div class="skills">
+        <span>NVIDIA Jetson Orin NX</span><span>Vimba SDK</span><span>FastAPI</span><span>Linux</span>
+        <span>Xilinx FPGA</span><span>VLSI</span><span>PCB Design (Altium, KiCad, Tanner)</span>
+      </div>
+    </div>
   </section>
 
   <!-- CONTACT -->
-
   <section id="contact">
-
     <h2 class="section-title">Contact</h2>
-
     <div class="contact-box">
-
-      <p>📧 askmani96@gmail.com</p>
-      <p>📱 +91 7867031852</p>
-      <p>🔗 linkedin.com/in/ask-mani</p>
-      <p>🎓 IIT Madras — Applied Mechanics & Biomedical Engineering</p>
-
+      <p>📧 <a href="mailto:askmani96@gmail.com" style="color:#38bdf8;text-decoration:none;">askmani96@gmail.com</a></p>
+      <p>📱 <a href="tel:+917867031852" style="color:#38bdf8;text-decoration:none;">+91 7867031852</a></p>
+      <p>🔗 <a href="https://www.linkedin.com/in/ask-mani" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;">linkedin.com/in/ask-mani ↗</a></p>
+      <p>🎓 <a href="https://scholar.google.com/citations?user=tVMb0SkAAAAJ&hl=en" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;">Google Scholar — Karthikeyan A S ↗</a></p>
+      <p>🏛️ IIT Madras — Applied Mechanics &amp; Biomedical Engineering</p>
     </div>
-
   </section>
+
   <!-- CERTIFICATES -->
-
   <section id="certificates">
-
     <h2 class="section-title">Certificates &amp; Achievements</h2>
-
     <p class="section-sub">
-      Academic, technical, and sporting certifications across project competitions,
-      paper presentations, workshops, science exhibitions, and sports.
+      Academic, technical, and sporting certifications across project competitions, paper presentations,
+      workshops, science exhibitions, and sports.
     </p>
-
     <div class="buttons" style="margin-top:35px;">
       <a href="assets/project/Certificates.html" class="btn primary">View All Certificates →</a>
     </div>
-
   </section>
 
-  <!-- FOOTER -->
-
   <footer>
-    © 2026 Karthikeyan A S • AI Engineer • Computer Vision Researcher
+    © 2026 Karthikeyan A S • Computer Vision Researcher • IIT Madras
   </footer>
 
 </body>
 </html>
-```
