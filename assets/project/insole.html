@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Padhugai Smart Insole System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F8FAFC;--card:#FFFFFF;--ink:#0F172A;--mut:#475569;
+    --acc:#2563EB;--acc-soft:rgba(37,99,235,0.08);--acc-border:rgba(37,99,235,0.22);
+    --teal:#0D9488;--teal-soft:rgba(13,148,136,0.09);--teal-border:rgba(13,148,136,0.25);
+    --amber:#B45309;--amber-soft:rgba(180,83,9,0.09);--amber-border:rgba(180,83,9,0.25);--line:#E2E8F0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+
+  nav{position:fixed;top:0;width:100%;padding:16px 7%;display:flex;justify-content:space-between;align-items:center;
+    z-index:1000;background:rgba(248,250,252,0.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+  nav h2{color:var(--acc);font-weight:800;font-size:1.1rem;}
+  nav a{text-decoration:none;color:var(--mut);font-size:0.9rem;font-weight:600;transition:.2s;}
+  nav a:hover{color:var(--acc);}
+
+  section{padding:66px 7%;max-width:1120px;margin:0 auto;}
+  .hero{padding-top:130px;padding-bottom:26px;}
+  .tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:0.78rem;padding:8px 15px;border-radius:8px;
+    border:1px solid var(--teal-border);background:var(--teal-soft);color:var(--teal);margin-bottom:22px;}
+  .hero h1{font-size:38px;font-weight:800;letter-spacing:-1px;margin-bottom:18px;line-height:1.12;}
+  .hero p{color:var(--mut);font-size:17px;max-width:780px;line-height:1.7;}
+
+  .section-title{font-size:24px;font-weight:600;letter-spacing:-0.4px;margin-bottom:12px;position:relative;padding-bottom:10px;}
+  .section-title::after{content:"";position:absolute;left:0;bottom:0;width:46px;height:3px;background:var(--acc);border-radius:3px;}
+  .section-sub{color:var(--mut);font-size:16px;max-width:840px;line-height:1.7;}
+
+  .split{display:grid;grid-template-columns:1.3fr 1fr;gap:34px;align-items:center;margin-top:12px;}
+  .split .viz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:30px;}
+  .card{background:var(--card);border:1px solid var(--line);padding:22px;border-radius:14px;transition:.25s;}
+  .card:hover{transform:translateY(-4px);border-color:var(--acc-border);box-shadow:0 12px 30px rgba(15,23,42,0.07);}
+  .card h3{font-size:16.5px;font-weight:600;margin-bottom:8px;}
+  .card p{color:#334155;font-size:14.5px;line-height:1.6;}
+
+  .arch{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;}
+
+  table.cx{width:100%;border-collapse:collapse;margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  table.cx th,table.cx td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top;}
+  table.cx th{background:#F1F5F9;font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);font-weight:600;}
+  table.cx tr:last-child td{border-bottom:none;}
+  table.cx td.area{font-family:'JetBrains Mono',monospace;color:var(--acc);white-space:nowrap;font-size:13px;}
+  .pill{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11.5px;padding:3px 9px;border-radius:6px;font-weight:500;}
+  .pill.done{color:var(--teal);background:var(--teal-soft);border:1px solid var(--teal-border);}
+  .pill.prog{color:var(--acc);background:var(--acc-soft);border:1px solid var(--acc-border);}
+  .pill.open{color:var(--amber);background:var(--amber-soft);border:1px solid var(--amber-border);}
+
+  .chips{margin-top:28px;}
+  .chips span{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:13px;margin:0 8px 9px 0;
+    padding:9px 15px;border-radius:8px;background:var(--acc-soft);border:1px solid var(--acc-border);color:var(--acc);}
+
+  footer{padding:34px 7%;text-align:center;color:var(--mut);font-size:0.9rem;border-top:1px solid var(--line);margin-top:40px;}
+  footer a{color:var(--acc);text-decoration:none;}
+  @media(max-width:720px){.split{grid-template-columns:1fr;}.hero h1{font-size:28px;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <h2>Padhugai Smart Insole</h2>
+  <a href="index.html">&#8592; Back to Home</a>
+</nav>
+
+<section class="hero">
+  <div class="tag">Wearable Sensing · Biomechanics · IoT · Granted Patent</div>
+  <h1>Padhugai Smart Insole System</h1>
+  <p>A sensor-integrated smart insole for foot-pressure and footwork analysis, developed by the IoT team at the
+  HILCPS Lab, Department of Applied Mechanics, IIT Madras, in collaboration with the Inspire Institute of Sports.
+  It captures per-foot plantar pressure and weight distribution during athletic movement, synchronizes it with video,
+  and turns it into biomechanical insight for coaching.</p>
+</section>
+
+<section>
+  <h2 class="section-title">Overview</h2>
+  <div class="split">
+    <p class="section-sub">
+      Each insole embeds force-sensing resistors (FSRs) that measure plantar pressure across the foot. Readings are
+      streamed over Bluetooth Low Energy to a mobile app and logged to an on-board SD card, then correlated frame by
+      frame with video of the movement. The platform has been used for footwork analysis in boxing and for cricket
+      batting footwork, producing left-leg and right-leg pressure profiles for each shot or stance. The underlying
+      system is protected by a granted patent.
+    </p>
+    <div class="viz">
+      <svg viewBox="0 0 200 260" width="100%" role="img" aria-label="Smart insole FSR layout" xmlns="http://www.w3.org/2000/svg">
+        <path d="M100 10 C150 10 170 55 165 110 C162 150 150 175 145 205 C141 232 120 250 100 250 C80 250 59 232 55 205 C50 175 38 150 35 110 C30 55 50 10 100 10 Z"
+          fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+        <g fill="#2563EB">
+          <circle cx="78" cy="48" r="9"/><circle cx="104" cy="42" r="9"/><circle cx="126" cy="52" r="9"/>
+          <circle cx="70" cy="95" r="10"/><circle cx="128" cy="95" r="10"/>
+        </g>
+        <g fill="#0D9488">
+          <circle cx="82" cy="205" r="12"/><circle cx="118" cy="205" r="12"/>
+        </g>
+        <text x="100" y="135" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#475569">FSR array</text>
+        <text x="100" y="150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#94A3B8">forefoot · heel</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Data Acquisition Pipeline</h2>
+  <p class="section-sub">Dual logging paths — a live BLE stream and an on-board SD log — are time-aligned with video for per-leg analysis.</p>
+  <div class="arch">
+    <svg viewBox="0 0 1000 200" width="100%" role="img" aria-label="Insole data pipeline" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace">
+      <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2563EB"/></marker></defs>
+      <g font-size="12" text-anchor="middle">
+        <rect x="12" y="66" width="150" height="66" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+        <text x="87" y="92" fill="#0F172A" font-weight="600">Insole FSRs</text>
+        <text x="87" y="110" fill="#475569" font-size="10.5">plantar pressure</text>
+
+        <rect x="212" y="66" width="160" height="66" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+        <text x="292" y="92" fill="#0F172A" font-weight="600">BLE Sense MCU</text>
+        <text x="292" y="110" fill="#475569" font-size="10.5">sampling · logging</text>
+
+        <rect x="430" y="18" width="160" height="58" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+        <text x="510" y="42" fill="#0F172A" font-weight="600">Mobile App</text>
+        <text x="510" y="60" fill="#475569" font-size="10.5">BLE · CSV · cloud</text>
+
+        <rect x="430" y="122" width="160" height="58" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+        <text x="510" y="146" fill="#0F172A" font-weight="600">SD Card Log</text>
+        <text x="510" y="164" fill="#475569" font-size="10.5">high-rate data</text>
+
+        <rect x="648" y="66" width="160" height="66" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+        <text x="728" y="92" fill="#0F172A" font-weight="600">Video Sync</text>
+        <text x="728" y="110" fill="#475569" font-size="10.5">per-shot align</text>
+
+        <rect x="848" y="66" width="140" height="66" rx="12" fill="#ECFDF5" stroke="#0D9488" stroke-width="1.4"/>
+        <text x="918" y="92" fill="#0F172A" font-weight="600">Analysis</text>
+        <text x="918" y="110" fill="#475569" font-size="10.5">L/R leg plots</text>
+
+        <g stroke="#2563EB" stroke-width="1.6" marker-end="url(#ar)" fill="none">
+          <line x1="164" y1="99" x2="209" y2="99"/>
+          <path d="M374 92 C400 92 405 47 427 47"/>
+          <path d="M374 106 C400 106 405 151 427 151"/>
+          <path d="M592 47 C615 47 622 92 645 92"/>
+          <path d="M592 151 C615 151 622 106 645 106"/>
+          <line x1="810" y1="99" x2="845" y2="99"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">What It Measures</h2>
+  <p class="section-sub">The insole turns raw foot-pressure signals into coach-ready biomechanical insight, synchronized with video for context.</p>
+  <div class="grid">
+    <div class="card"><h3>Plantar pressure mapping</h3><p>Per-foot pressure across forefoot and heel zones captured continuously through a movement.</p></div>
+    <div class="card"><h3>Weight distribution &amp; balance</h3><p>Left-leg versus right-leg loading to reveal balance, stance, and shifts of weight.</p></div>
+    <div class="card"><h3>Footwork &amp; gait analysis</h3><p>Movement patterns for sports footwork and gait, aligned frame by frame with video.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Technology Stack</h2>
+  <div class="chips">
+    <span>Force-Sensing Resistors</span><span>BLE Sense MCU</span><span>Bluetooth Low Energy</span><span>SD Logging</span>
+    <span>Mobile App</span><span>CSV · Cloud Sync</span><span>Video Correlation</span><span>Custom PCB</span><span>3D-Printed Enclosure</span>
+  </div>
+</section>
+
+<footer>
+  Padhugai Smart Insole · HILCPS Lab, Dept. of Applied Mechanics, IIT Madras · Part of <a href="index.html">Karthikeyan A S — Portfolio</a>
+</footer>
+
+</body>
+</html>
